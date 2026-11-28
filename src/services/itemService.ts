@@ -93,8 +93,9 @@ export const itemService = {
     return res.data;
   },
 
-  async getMyItems(): Promise<BarterItem[]> {
-    const res = await apiClient<BarterItem[]>('/my-items', {
+  async getMyItems(includeTraded: boolean = false): Promise<BarterItem[]> {
+    const endpoint = includeTraded ? '/my-items?include_traded=1' : '/my-items';
+    const res = await apiClient<BarterItem[]>(endpoint, {
       method: 'GET',
     });
     return res.data;

@@ -59,7 +59,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({
 
   return (
     <TouchableOpacity
-      className={`bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700/80 active:opacity-85 ${className}`}
+      className={`bg-white dark:bg-slate-800 rounded-lg overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700/80 active:opacity-85 ${className}`}
       onPress={onPress}
       activeOpacity={0.8}
     >
@@ -103,18 +103,18 @@ export const ItemCard: React.FC<ItemCardProps> = ({
           </AppText>
         )}
 
-        {desiredItems && (
+        {/* {desiredItems && (
           <View className="bg-brand-50/70 dark:bg-brand-950/30 px-2 py-1 rounded-md mb-2">
             <AppText variant="caption" numberOfLines={1} className="text-brand-800 dark:text-brand-300 text-[11px]">
               Cari: {desiredItems}
             </AppText>
           </View>
-        )}
+        )} */}
 
         <View className="flex-row items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50">
           <View className="flex-row items-center gap-1 flex-1 pr-1">
             <Icon name="location-outline" size={13} color="#64748b" />
-            <AppText variant="caption" numberOfLines={1} className="text-slate-500 dark:text-slate-400 text-xs">
+            <AppText  numberOfLines={1} className=" text-slate-500 dark:text-slate-400 text-xs">
               {displayLocation}
             </AppText>
           </View>

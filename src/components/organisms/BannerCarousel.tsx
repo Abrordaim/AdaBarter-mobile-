@@ -45,7 +45,7 @@ export const BannerCarousel: React.FC<BannerCarouselProps> = ({ data, className 
               key={item.id}
               activeOpacity={item.redirect_url ? 0.85 : 1}
               onPress={() => handlePress(item)}
-              className="rounded-2xl overflow-hidden bg-brand-50 dark:bg-slate-800 mr-3 border border-emerald-100 dark:border-slate-700 shadow-sm"
+              className="rounded-lg overflow-hidden bg-brand-50 dark:bg-slate-800 mr-3 border border-emerald-100 dark:border-slate-700 shadow-sm"
               style={{ width, height: 140 }}
             >
               {img ? (

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AppText, Button, Badge } from '@/components/atoms';
+import { AppText, Button, Badge, Icon } from '@/components/atoms';
 import { useAuth } from '@/context/AuthContext';
 import { monetizationService, SubscriptionPlan } from '@/services/monetizationService';
 import { MidtransPaymentWebView, PaymentStatus } from '@/components/organisms/MidtransPaymentWebView';
@@ -73,7 +73,7 @@ export default function VipSubscriptionScreen() {
     if (status === 'success') {
       await refreshUser();
       Alert.alert(
-        'Selamat! Akun Anda Telah VIP! 👑',
+        'Selamat! Akun Anda Telah VIP! ',
         'Pembayaran berhasil dikonfirmasi. Anda sekarang menikmati status VIP, kuota posting tambahan, dan kuota boost listing gratis.',
         [
           {
@@ -85,7 +85,7 @@ export default function VipSubscriptionScreen() {
     } else if (status === 'pending') {
       await refreshUser();
       Alert.alert(
-        'Pembayaran Sedang Diproses ⏳',
+        'Pembayaran Sedang Diproses ..',
         'Transaksi Anda sedang menunggu konfirmasi pembayaran. Status VIP Anda akan otomatis aktif begitu pembayaran selesai diverifikasi.',
         [
           {
@@ -131,19 +131,19 @@ export default function VipSubscriptionScreen() {
       <ScrollView className="flex-1 px-4 py-4" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 110 }}>
         {/* VIP Banner Card */}
         <View className="bg-gradient-to-r bg-emerald-700 p-6 rounded-3xl mb-5 shadow-sm items-center">
-          <View className="w-16 h-16 rounded-full bg-amber-400 items-center justify-center mb-3 shadow-md">
-            <AppText className="text-3xl">👑</AppText>
+          <View className="flex-row items-center gap-1 mb-2">
+            
+            <Icon icon='material' name={'crown'} size={38} color="yellow" />
+            
           </View>
           <AppText variant="h2" className="text-white font-extrabold text-2xl text-center mb-1">
             Tingkatkan ke Akun VIP
           </AppText>
-          <AppText className="text-emerald-100 text-center text-xs px-4">
-            Bebas barter tanpa batas kuota postingan dan nikmati eksposur maksimal untuk seluruh barang Anda.
-          </AppText>
+          
           {isAlreadyVip && (
             <View className="mt-3 bg-amber-400 px-3 py-1 rounded-full">
               <AppText className="text-xs font-bold text-slate-900">
-                ✨ Anda Sedang Memiliki Status VIP Aktif
+                Anda Sedang Memiliki Status VIP Aktif
               </AppText>
             </View>
           )}
@@ -157,7 +157,7 @@ export default function VipSubscriptionScreen() {
           <View className="gap-3">
             <View className="flex-row items-center gap-3">
               <View className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950 items-center justify-center">
-                <AppText className="text-sm">♾️</AppText>
+                <Icon name={'infinite'} size={18} color="green" />
               </View>
               <View className="flex-1">
                 <AppText className="font-bold text-sm text-slate-900 dark:text-white">
@@ -171,7 +171,7 @@ export default function VipSubscriptionScreen() {
 
             <View className="flex-row items-center gap-3">
               <View className="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-950 items-center justify-center">
-                <AppText className="text-sm">⭐</AppText>
+                <Icon name={'star'} size={18} color="orange" />
               </View>
               <View className="flex-1">
                 <AppText className="font-bold text-sm text-slate-900 dark:text-white">
@@ -185,7 +185,7 @@ export default function VipSubscriptionScreen() {
 
             <View className="flex-row items-center gap-3">
               <View className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-950 items-center justify-center">
-                <AppText className="text-sm">🚀</AppText>
+                <Icon name={'rocket'} size={18} color="blue" />
               </View>
               <View className="flex-1">
                 <AppText className="font-bold text-sm text-slate-900 dark:text-white">

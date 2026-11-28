@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
-import { AppText } from '../atoms';
+import { AppText, Icon } from '../atoms';
 import { Category } from '@/services/categoryService';
 
 export interface FilterBarProps {
@@ -93,8 +93,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       >
         {selectedCity && (
           <View className="bg-brand-100 dark:bg-brand-950 px-2.5 py-1 rounded-full mr-2 flex-row items-center gap-1 border border-brand-300 dark:border-brand-800">
-            <AppText className="text-[11px] text-brand-800 dark:text-brand-300 font-medium">
-              📍 {selectedCity}
+            <Icon name="location-outline" size={12} color="green" />
+            <AppText className="text-xs text-brand-800 dark:text-brand-300 font-medium">
+              {selectedCity}
             </AppText>
           </View>
         )}
@@ -105,14 +106,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <TouchableOpacity
               key={cond.id}
               onPress={() => onSelectCondition(isSelected ? null : cond.id)}
-              className={`px-2.5 py-1 rounded-full mr-2 border ${
+              className={`px-2.5 py-1 rounded-lg mr-2 border ${
                 isSelected
                   ? 'bg-slate-800 dark:bg-white border-slate-800 dark:border-white'
                   : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
               }`}
             >
               <AppText
-                className={`text-[11px] font-medium ${
+                className={`text-xs p-1 font-medium ${
                   isSelected
                     ? 'text-white dark:text-slate-900 font-bold'
                     : 'text-slate-600 dark:text-slate-400'
@@ -130,7 +131,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             className="px-2.5 py-1 rounded-full border border-red-200 bg-red-50 dark:bg-red-950/40"
           >
             <AppText className="text-[11px] text-red-600 dark:text-red-400 font-medium">
-              ✕ Reset
+              ✕ 
             </AppText>
           </TouchableOpacity>
         )}

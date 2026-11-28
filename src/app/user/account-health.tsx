@@ -238,11 +238,7 @@ export default function AccountHealthScreen() {
                   {theme.title}
                 </AppText>
               </View>
-              <View className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 shadow-xs border border-slate-200 dark:border-slate-700">
-                <AppText className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  {points} / 15 Poin
-                </AppText>
-              </View>
+
             </View>
 
             <AppText variant="body" className="text-xs text-slate-700 dark:text-slate-300 mb-4 leading-5">
@@ -257,12 +253,9 @@ export default function AccountHealthScreen() {
               />
             </View>
             <View className="flex-row justify-between">
-              <AppText variant="caption" className="text-xs text-slate-500">
-                0 Poin (Sehat)
-              </AppText>
-              <AppText variant="caption" className="text-xs text-slate-500">
-                15 Poin (Banned)
-              </AppText>
+              <AppText className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                  {points} / 15 Poin
+                </AppText>
             </View>
           </View>
 
@@ -291,7 +284,7 @@ export default function AccountHealthScreen() {
                 <View className="bg-white/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-red-100 dark:border-red-900/50 mb-2">
                   <AppText variant="caption" className="text-xs text-slate-600 dark:text-slate-300">
                     Sanksi berlaku hingga:{' '}
-                    <AppText className="font-bold text-red-700">
+                    <AppText className=" text-xs font-bold text-red-700">
                       {new Date(healthData.restricted_until).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'long',
@@ -316,7 +309,7 @@ export default function AccountHealthScreen() {
           <View className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 mb-4 shadow-sm">
             <View className="flex-row items-center justify-between mb-3">
               <AppText  className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                Riwayat Sanksi Penalti
+                Riwayat Sanksi
               </AppText>
               <AppText className="text-sm text-slate-500">
                 Kedaluwarsa 90 hari
@@ -329,9 +322,7 @@ export default function AccountHealthScreen() {
                 <AppText className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-3">
                   Tidak Ada Sanksi
                 </AppText>
-                <AppText variant="caption" className="text-slate-500 text-center mt-1 px-6">
-                  Akun Anda bersih dari sanksi. Terus jaga etika barter dan kepatuhan aturan komunitas AdaBarter.
-                </AppText>
+                
               </View>
             ) : (
               <View className="space-y-3">
@@ -554,7 +545,7 @@ export default function AccountHealthScreen() {
                 Foto Bukti Pendukung (Opsional):
               </AppText>
               <TouchableOpacity
-                onPress={pickEvidence}
+                onPress={pickEvidence} 
                 className="w-full border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-4 items-center justify-center mb-4 bg-slate-50 dark:bg-slate-900"
               >
                 {evidenceAsset ? (

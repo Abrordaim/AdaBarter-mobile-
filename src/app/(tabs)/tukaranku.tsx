@@ -54,7 +54,7 @@ export default function TukarankuScreen() {
       case 'rejected':
         return <Badge variant="error" text="Ditolak" />;
       case 'cancelled':
-        return <Badge variant="neutral" text="Dibatalkan" />;
+        return <Badge variant="neutral" text="Batal" />;
       case 'pending':
       default:
         return <Badge variant="warning" text="Menunggu" />;
@@ -96,21 +96,19 @@ export default function TukarankuScreen() {
   return (
     <MainTemplate title="Tukaranku" onRefresh={() => fetchOffers(true)} refreshing={refreshing}>
       {/* Tab Selector: Masuk vs Terkirim */}
-      <View className="px-4 pt-3 pb-2 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+      <View className=" px-2 pt-3 pb-2 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
         <View className="flex-row bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
           <TouchableOpacity
             onPress={() => {
               setActiveTab('received');
               setSelectedStatus(null);
             }}
-            className={`flex-1 py-2.5 rounded-lg items-center ${
-              activeTab === 'received' ? 'bg-white dark:bg-slate-700 shadow-sm' : ''
-            }`}
+            className={`flex-1 py-2.5 rounded-lg items-center ${activeTab === 'received' ? 'bg-white dark:bg-slate-700 shadow-sm' : ''
+              }`}
           >
             <AppText
-              className={`text-sm font-bold ${
-                activeTab === 'received' ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500'
-              }`}
+              className={`text-sm font-bold ${activeTab === 'received' ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500'
+                }`}
             >
               Tawaran Masuk
             </AppText>
@@ -121,14 +119,12 @@ export default function TukarankuScreen() {
               setActiveTab('sent');
               setSelectedStatus(null);
             }}
-            className={`flex-1 py-2.5 rounded-lg items-center ${
-              activeTab === 'sent' ? 'bg-white dark:bg-slate-700 shadow-sm' : ''
-            }`}
+            className={`flex-1 py-2.5 rounded-lg items-center ${activeTab === 'sent' ? 'bg-white dark:bg-slate-700 shadow-sm' : ''
+              }`}
           >
             <AppText
-              className={`text-sm font-bold ${
-                activeTab === 'sent' ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500'
-              }`}
+              className={`text-sm font-bold ${activeTab === 'sent' ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500'
+                }`}
             >
               Tawaran Terkirim
             </AppText>
@@ -143,11 +139,10 @@ export default function TukarankuScreen() {
               <TouchableOpacity
                 key={f.label}
                 onPress={() => setSelectedStatus(f.id)}
-                className={`px-3 py-1 rounded-full mr-2 border ${
-                  isSelected
-                    ? 'bg-brand-600 border-brand-600'
-                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
-                }`}
+                className={`px-3 py-1 rounded-full mr-2 border ${isSelected
+                  ? 'bg-brand-600 border-brand-600'
+                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                  }`}
               >
                 <AppText className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-slate-600 dark:text-slate-400'}`}>
                   {f.label}
@@ -159,7 +154,7 @@ export default function TukarankuScreen() {
       </View>
 
       {/* Offers Feed (Simple Compact List) */}
-      <View className="px-4 py-3">
+      <View className=" py-3">
         {loading ? (
           <View className="py-20 items-center justify-center">
             <ActivityIndicator size="large" color="#059669" />
@@ -180,7 +175,7 @@ export default function TukarankuScreen() {
             </AppText>
           </View>
         ) : (
-          <View className="gap-2.5">
+          <View className="gap-1">
             {offers.map((offer) => {
               const otherUser = activeTab === 'received' ? offer.offerer : offer.target_owner;
               const offererItemsCount = offer.offerer_items?.length || (offer.offerer_item ? 1 : 0);
@@ -203,32 +198,33 @@ export default function TukarankuScreen() {
                       params: { id: offer.id.toString() },
                     })
                   }
-                  className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-3.5 shadow-sm active:bg-slate-50 dark:active:bg-slate-750"
+                  className="bg-white flex-row px-4 py-2 justify-between rounded-lg "
                 >
                   {/* Top Bar: Other User & Date & Status Badge */}
-                  <View className="flex-row items-center justify-between mb-2.5 pb-2 border-b border-slate-100 dark:border-slate-700/60">
-                    <View className="flex-row items-center gap-2 flex-1 pr-2">
+                  <View className=" min-w-52 ">
+                    <View className="flex-row items-center gap-2 ">
                       <Avatar
                         name={otherUser?.name || 'User'}
                         url={otherUser?.avatar_url || undefined}
-                        size="sm"
+                        size="lg"
                       />
-                      <View className="flex-1">
-                        <AppText variant="label" className="font-bold text-slate-800 dark:text-slate-200 text-xs" numberOfLines={1}>
+                      <View className="">
+                        <AppText className=" font-bold text-slate-800 dark:text-slate-200 text-sm" numberOfLines={1}>
                           {otherUser?.name || 'Pengguna'}
                         </AppText>
-                        <AppText variant="caption" className="text-slate-400 text-[10px]">
+                        <AppText variant="caption" className="text-slate-400 text-xs">
                           {offer.created_at
                             ? new Date(offer.created_at).toLocaleDateString('id-ID', {
-                                day: 'numeric',
-                                month: 'short',
-                                year: 'numeric',
-                              })
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })
                             : ''}
                         </AppText>
+                        {getStatusBadge(offer.status, offer.has_rated)}
                       </View>
                     </View>
-                    {getStatusBadge(offer.status, offer.has_rated)}
+                   
                   </View>
 
                   {/* Middle: Thumbnails + Trade Titles + Chevron */}
@@ -236,7 +232,9 @@ export default function TukarankuScreen() {
                     {/* Compact Thumbnails */}
                     <View className="flex-row items-center">
                       {/* Left Thumbnail (Offerer Item) */}
-                      <View className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 relative">
+                      
+
+                      <View className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 relative">
                         {offererImg ? (
                           <Image source={{ uri: offererImg }} className="w-full h-full" resizeMode="cover" />
                         ) : (
@@ -257,7 +255,7 @@ export default function TukarankuScreen() {
                       </View>
 
                       {/* Right Thumbnail (Target Item) */}
-                      <View className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600">
+                      <View className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600">
                         {targetImg ? (
                           <Image source={{ uri: targetImg }} className="w-full h-full" resizeMode="cover" />
                         ) : (
@@ -266,19 +264,24 @@ export default function TukarankuScreen() {
                           </View>
                         )}
                       </View>
+                      {/* <View>
+                        <AppText variant="caption" className="text-slate-400 text-xs mt-0.5" numberOfLines={1}>
+                          {targetTitle}
+                        </AppText>
+                      </View> */}
                     </View>
 
                     {/* Trade Info Text */}
                     <View className="flex-1">
-                      <AppText variant="label" className="font-bold text-slate-900 dark:text-white text-xs" numberOfLines={1}>
+                      {/* <AppText variant="label" className="font-bold text-slate-900 dark:text-white text-xs" numberOfLines={1}>
                         {activeTab === 'received' ? offererTitle : `${offererTitle} (Milik Anda)`}
-                      </AppText>
-                      <AppText variant="caption" className="text-slate-400 text-[11px] mt-0.5" numberOfLines={1}>
-                        ditukar: <AppText className="text-slate-700 dark:text-slate-300 font-semibold">{targetTitle}</AppText>
-                      </AppText>
+                      </AppText> */}
+                      {/* <AppText variant="caption" className="text-slate-400 text-[11px] mt-0.5" numberOfLines={1}>
+                        <AppText className="text-slate-700 dark:text-slate-300 font-semibold">{targetTitle}</AppText>
+                      </AppText> */}
 
                       {/* Cash Supplement Tag if any */}
-                      {offer.cash_supplement && Number(offer.cash_supplement) > 0 ? (
+                      {/* {offer.cash_supplement && Number(offer.cash_supplement) > 0 ? (
                         <View className="flex-row items-center mt-1">
                           <View className="bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800">
                             <AppText className="text-sm font-bold text-amber-800 dark:text-amber-200">
@@ -286,13 +289,11 @@ export default function TukarankuScreen() {
                             </AppText>
                           </View>
                         </View>
-                      ) : null}
+                      ) : null} */}
                     </View>
 
-                    {/* Right Chevron Indicator */}
-                    <View className="w-5 items-center justify-center">
-                      <AppText className="text-slate-300 dark:text-slate-600 text-lg font-bold">›</AppText>
-                    </View>
+                    
+                    
                   </View>
                 </TouchableOpacity>
               );

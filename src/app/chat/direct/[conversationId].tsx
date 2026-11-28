@@ -110,7 +110,7 @@ export default function DirectChatRoomScreen() {
     try {
       await meetingPointService.agree(offerId, meetingPointId);
       Alert.alert(
-        'Titik Temu Terkunci! 🔒',
+        'Titik Temu Terkunci! ',
         'Lokasi barter telah resmi disepakati oleh kedua pihak.'
       );
       await fetchMeetingDetails(offerId);
@@ -127,7 +127,7 @@ export default function DirectChatRoomScreen() {
     if (!offer) return;
 
     Alert.alert(
-      'Selesaikan Transaksi Barter? 🎉',
+      'Selesaikan Transaksi Barter? ',
       'Konfirmasikan bahwa pertukaran barang secara langsung (COD) telah selesai dilakukan.',
       [
         { text: 'Batal', style: 'cancel' },
@@ -258,17 +258,18 @@ export default function DirectChatRoomScreen() {
                   params: { id: offer.id.toString() },
                 })
               }
-              className="bg-emerald-600 px-3 py-1.5 rounded-full shadow-sm active:bg-emerald-700"
+              className="bg-emerald-600 px-3 py-1.5 rounded-lg shadow-sm active:bg-emerald-700"
             >
-              <AppText className="text-xs text-white font-bold">
+              <Icon name="arrow-up-right-box-outline" size={12} color="#ffffff" />
+              {/* <AppText className="text-xs text-white font-bold">
                 Bayar
-              </AppText>
+              </AppText> */}
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
               onPress={handleCompleteBarter}
               disabled={actionLoading}
-              className="bg-emerald-600 px-3 py-1.5 rounded-full shadow-sm active:bg-emerald-700"
+              className="bg-emerald-600 px-3 py-1.5 rounded-lg shadow-sm active:bg-emerald-700"
             >
               <AppText className="text-xs text-white font-bold">
                 {actionLoading ? 'Memproses...' : 'Selesaikan COD'}
@@ -323,7 +324,7 @@ export default function DirectChatRoomScreen() {
                     className="bg-emerald-600 px-2.5 py-1 rounded-lg flex-row items-center gap-1 shadow-sm active:bg-emerald-700"
                   >
                     <Icon name="navigate" size={11} color="#ffffff" />
-                    <AppText className="text-[11px] font-bold text-white">Lacak</AppText>
+                    {/* <AppText className="text-[11px] font-bold text-white">Lacak</AppText> */}
                   </TouchableOpacity>
                 )}
                 {!isCompleted && (
@@ -336,7 +337,7 @@ export default function DirectChatRoomScreen() {
                     }
                     className="bg-slate-200 dark:bg-slate-700 px-2.5 py-1 rounded-lg"
                   >
-                    <AppText className="text-[11px] font-bold text-slate-700 dark:text-slate-200">Ubah</AppText>
+                    <AppText className="text-xs font-bold text-slate-700 dark:text-slate-200">Ubah</AppText>
                   </TouchableOpacity>
                 )}
               </View>
@@ -352,7 +353,7 @@ export default function DirectChatRoomScreen() {
                   <AppText className="text-xs font-bold text-amber-900 dark:text-amber-200" numberOfLines={1}>
                     {meetingDetails.pending.place_name}
                   </AppText>
-                  <AppText className="text-[10px] text-amber-700 dark:text-amber-400" numberOfLines={1}>
+                  <AppText className="text-xs text-amber-700 dark:text-amber-400" numberOfLines={1}>
                     Diusulkan oleh {meetingDetails.pending.proposer?.name || 'Lawan Barter'}
                   </AppText>
                 </View>
@@ -364,7 +365,7 @@ export default function DirectChatRoomScreen() {
                     disabled={agreeLoading}
                     className="bg-emerald-600 px-2.5 py-1 rounded-lg"
                   >
-                    <AppText className="text-[11px] font-bold text-white">
+                    <AppText className="text-xs font-bold text-white">
                       {agreeLoading ? '...' : 'Setujui'}
                     </AppText>
                   </TouchableOpacity>
@@ -379,7 +380,7 @@ export default function DirectChatRoomScreen() {
                     }
                     className="bg-amber-600 px-2.5 py-1 rounded-lg"
                   >
-                    <AppText className="text-[11px] font-bold text-white">Ubah</AppText>
+                    <AppText className="text-xs font-bold text-white">Ubah</AppText>
                   </TouchableOpacity>
                 )}
               </View>

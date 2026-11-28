@@ -177,7 +177,7 @@ export default function WalletScreen() {
   return (
     <SafeAreaView className="flex-1 bg-slate-50 dark:bg-slate-900" edges={['top']}>
       {/* Top Header */}
-      <View className="flex-row items-center justify-between px-4 py-3 bg-emerald-700 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
+      <View className="flex-row items-center justify-between px-4 py-3 bg-emerald-700 dark:bg-slate-900 dark:border-slate-800">
         <TouchableOpacity
           onPress={() => router.back()}
           className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 items-center justify-center"
@@ -191,7 +191,7 @@ export default function WalletScreen() {
       </View>
 
       <ScrollView
-        className="flex-1 px-4 py-4"
+        className="flex-1 "
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 40 }}
         refreshControl={
@@ -203,7 +203,7 @@ export default function WalletScreen() {
         }
       >
         {/* Balance Card Banner */}
-        <View className="bg-emerald-700 dark:bg-emerald-800 rounded-3xl p-5 mb-5 shadow-lg shadow-emerald-700/20">
+        <View className="bg-emerald-700 dark:bg-emerald-800 rounded-b-3xl p-5 mb-5 shadow-lg shadow-emerald-700/20">
           <View className="flex-row items-center justify-between mb-2">
             <AppText className="text-white text-xl font-bold uppercase tracking-wider">
               Saldo AdaBarter
@@ -215,9 +215,7 @@ export default function WalletScreen() {
             {formatRp(balance)}
           </AppText>
 
-          <AppText className="text-emerald-100/80 text-xs mb-4">
-            Dana dari penyelesaian selisih barter (Rekening Bersama Platform).
-          </AppText>
+          
 
           <View className="pt-3 border-t border-emerald-600/60 flex-row gap-3">
             <TouchableOpacity
@@ -227,7 +225,7 @@ export default function WalletScreen() {
             >
               <Icon name="cash-outline" size={18} color="#047857" />
               <AppText className="text-emerald-800 font-bold text-sm">
-                Tarik Saldo ke Rekening
+                Tarik Saldo 
               </AppText>
             </TouchableOpacity>
           </View>

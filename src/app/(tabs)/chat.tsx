@@ -57,7 +57,7 @@ export default function ChatTabScreen() {
         const dateStr = timeSource ? new Date(timeSource).toLocaleDateString('id-ID') : '';
 
         let itemContext = `${item?.title || 'Tanya Barang'}`;
-        let badgeText = 'Chat Langsung';
+        let badgeText = 'Chat';
         let badgeVariant: 'success' | 'info' | 'neutral' | 'warning' = 'neutral';
 
         if (isMatchedOrCompleted && offer) {
@@ -167,13 +167,13 @@ export default function ChatTabScreen() {
                 key={chat.key}
                 activeOpacity={0.7}
                 onPress={chat.onPress}
-                className="bg-white dark:bg-slate-800 p-2 border border-slate-200 dark:border-slate-700 shadow-sm flex-row gap-3 items-center"
+                className="bg-white dark:bg-slate-800 p-2 h-24  border-slate-200 shadow-sm flex-row gap-3 items-center"
               >
                 <View className="relative">
                   <Avatar
                     name={chat.title}
                     url={chat.avatarUrl}
-                    size="md"
+                    size="lg"
                   />
                   {chat.unreadCount > 0 && (
                     <View className="absolute -top-1 -right-1 bg-red-500 min-w-[18px] h-[18px] rounded-full items-center justify-center px-1">
@@ -185,35 +185,39 @@ export default function ChatTabScreen() {
                 </View>
 
                 <View className="flex-1">
-                  <View className="flex-row items-center justify-between mb-0.5">
-                    <AppText variant="label" className="font-bold text-slate-900 dark:text-white flex-1 mr-2" numberOfLines={1}>
+                  <View className="flex-row items-center justify-between mb-3">
+                    <AppText className="font-medium text-lg text-slate-900 dark:text-white flex-1 mr-2" numberOfLines={1}>
                       {chat.title}
                     </AppText>
-                    <AppText variant="caption" className="text-slate-400 text-xs">
-                      {chat.dateStr}
-                    </AppText>
+                    <View className="flex-row items-center gap-2">
+                      <AppText variant="caption" className="text-slate-400 text-xs">
+                        {chat.dateStr}
+                      </AppText>
+                      <Badge variant={chat.badgeVariant} text={chat.badgeText} />
+                    </View>
+
                   </View>
 
-                  {/* Context Pill (Barter match or Item Title) */}
+                  {/* Context Pill (Barter match or Item Title)
                   <View className="bg-slate-100 dark:bg-slate-700/60 px-2 py-0.5 rounded-md self-start mb-1.5 flex-row items-center gap-1 max-w-[95%]">
                     <AppText className="text-xs text-slate-700 dark:text-slate-300 font-medium" numberOfLines={1}>
                       {chat.itemContext}
                     </AppText>
-                  </View>
+                  </View> */}
 
                   {/* Last message preview */}
                   <AppText
-                    variant="caption"
                     numberOfLines={1}
-                    className="text-slate-600 dark:text-slate-300 font-medium"
+                    className="text-slate-600 text-xs dark:text-slate-300 font-medium"
                   >
                     {chat.lastMessageText}
                   </AppText>
                 </View>
 
                 <View className="items-end justify-between self-stretch py-0.5">
-                  <Badge variant={chat.badgeVariant} text={chat.badgeText} />
-                
+                  {/* <Badge variant={chat.badgeVariant} text={chat.badgeText} /> */}
+                  <AppText></AppText>
+
                 </View>
               </TouchableOpacity>
             ))}

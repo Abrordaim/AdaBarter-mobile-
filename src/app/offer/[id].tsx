@@ -80,6 +80,9 @@ export default function OfferDetailScreen() {
   const [snapUrl, setSnapUrl] = useState('');
   const [paymentAmount, setPaymentAmount] = useState<number | undefined>(undefined);
 
+  // Target owner payment method selection (saat target adalah pembayar)
+  const [targetPaymentMethod, setTargetPaymentMethod] = useState<'gateway' | 'cod'>('gateway');
+
   // Auto-polling setelah pembayaran (menunggu webhook Midtrans diproses backend)
   const [isPolling, setIsPolling] = useState(false);
   const pollIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -242,7 +245,8 @@ export default function OfferDetailScreen() {
           onPress: async () => {
             setActionLoading(true);
             try {
-              await offerService.acceptOffer(offer.id);
+              const paymentMethodToPass = isPayer ? targetPaymentMethod : undefined;
+              await offerService.acceptOffer(offer.id, paymentMethodToPass);
               Alert.alert(
                 'Barter Disepakati (Matched)! 🎉',
                 'Ruang chat negosiasi telah dibuka. Silakan diskusikan titik temu dan waktu barter dengan penawar.',
@@ -633,7 +637,7 @@ export default function OfferDetailScreen() {
               <AppText variant="body" className="font-bold text-slate-900 dark:text-white">
                 {otherUser?.name || 'Pengguna'}
               </AppText>
-              <AppText variant="caption" className="text-slate-500">
+              <AppText className="text-slate-500 text-xs">
                 {otherUser?.city || 'Indonesia'}
               </AppText>
             </View>
@@ -657,11 +661,7 @@ export default function OfferDetailScreen() {
             <AppText variant="caption" className="text-slate-500 font-bold uppercase tracking-wider">
               {isOfferer ? 'Barang yang Anda Tawarkan' : 'Barang yang Ditawarkan Lawan'}
             </AppText>
-            <View className="bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded-full">
-              <AppText className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
-                {offeredItems.length} Barang
-              </AppText>
-            </View>
+            
           </View>
 
           <View className="space-y-2">
@@ -810,7 +810,7 @@ export default function OfferDetailScreen() {
               </View>
               <AppText className="text-xs text-slate-500 dark:text-slate-400">
                 {isPayer
-                  ? `Anda wajib menyetorkan selisih dana ini ke Rekening Bersama Platform.`
+                  ? `Anda wajib menyetorkan selisih dana ini.`
                   : `Dana akan diteruskan ke dompet Anda setelah serah terima selesai.`}
               </AppText>
             </View>
@@ -923,7 +923,7 @@ export default function OfferDetailScreen() {
                       </AppText>
                     </View>
                     <AppText className="text-xs text-slate-600 dark:text-slate-300 mb-3">
-                      Menunggu pihak pembayar menyelesaikan pembayaran selisih via Rekening Bersama.
+                      Menunggu pihak pembayar menyelesaikan pembayaran selisih .
                     </AppText>
 
                     {/* Tombol Batalkan Transaksi untuk Penerima */}
@@ -948,7 +948,7 @@ export default function OfferDetailScreen() {
                   <View className="flex-row items-center gap-2 mb-1">
                     <Icon name="shield-checkmark" size={18} color="#059669" />
                     <AppText className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
-                      Dana Selisih Aman Tertahan di Rekening Bersama
+                      Dana Selisih Aman Tertahan 
                     </AppText>
                   </View>
                   <AppText className="text-xs text-emerald-800 dark:text-emerald-300">
@@ -975,8 +975,8 @@ export default function OfferDetailScreen() {
                           Kode Serah Terima Anda
                         </AppText>
                       </View>
-                      <View className="bg-emerald-950/90 px-2 py-0.5 rounded border border-emerald-500/40">
-                        <AppText className="text-xs font-bold text-slate-100">RAHASIA</AppText>
+                      <View className="bg-red-600 px-2 py-0.5 rounded border border-red-700">
+                        <AppText className="text-xs font-bold text-white">RAHASIA</AppText>
                       </View>
                     </View>
 
@@ -1185,13 +1185,82 @@ export default function OfferDetailScreen() {
                   <AppText className="text-xs font-medium text-slate-700 dark:text-slate-200 flex-1 leading-relaxed">
                     {offer.cash_supplement_by === 'offerer'
                       ? isOfferer
-                        ? `Anda membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada pemilik barang target saat transaksi COD tunai.`
-                        : `Penawar (${offer.offerer?.name}) membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada Anda saat transaksi COD tunai.`
+                        ? `Anda membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada pemilik barang target (${offer.payment_method === 'gateway' ? 'via Rekening Bersama' : 'saat COD tunai'}).`
+                        : `Penawar (${offer.offerer?.name}) membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada Anda (${offer.payment_method === 'gateway' ? 'via Rekening Bersama' : 'saat COD tunai'}).`
                       : isOfferer
-                      ? `Pemilik barang target (${offer.target_owner?.name}) membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada Anda saat transaksi COD tunai.`
-                      : `Anda membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada penawar saat transaksi COD tunai.`}
+                      ? `Pemilik barang target (${offer.target_owner?.name}) membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada Anda.${!offer.payment_method && offer.status === 'pending' ? ' Metode pembayaran ditentukan oleh target.' : ''}`
+                      : `Anda membayar uang tambahan ${formatRp(offer.cash_supplement)} kepada penawar.`}
                   </AppText>
                 </View>
+
+                {/* Selektor metode pembayaran untuk Pemilik Target jika target adalah pihak pembayar */}
+                {!isOfferer && offer.status === 'pending' && isPayer && (
+                  <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#e2e8f0' }}>
+                    <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a', marginBottom: 8 }}>
+                      Pilih Metode Pembayaran Selisih:
+                    </AppText>
+
+                    <TouchableOpacity
+                      onPress={() => setTargetPaymentMethod('gateway')}
+                      activeOpacity={0.8}
+                      style={{
+                        backgroundColor: targetPaymentMethod === 'gateway' ? '#ffffff' : '#f8fafc',
+                        borderWidth: targetPaymentMethod === 'gateway' ? 2 : 1,
+                        borderColor: targetPaymentMethod === 'gateway' ? '#059669' : '#cbd5e1',
+                        borderRadius: 12,
+                        padding: 10,
+                        marginBottom: 8,
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 10,
+                      }}
+                    >
+                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: targetPaymentMethod === 'gateway' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
+                        {targetPaymentMethod === 'gateway' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                          <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
+                            Pembayaran Digital
+                          </AppText>
+                          <View style={{ backgroundColor: '#dcfce7', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6 }}>
+                            <AppText style={{ fontSize: 9, fontWeight: '800', color: '#166534' }}>Rekomendasi</AppText>
+                          </View>
+                        </View>
+                        <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
+                          Dana ditahan aman oleh platform dan baru diteruskan setelah serah terima berhasil.
+                        </AppText>
+                      </View>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      onPress={() => setTargetPaymentMethod('cod')}
+                      activeOpacity={0.8}
+                      style={{
+                        backgroundColor: targetPaymentMethod === 'cod' ? '#ffffff' : '#f8fafc',
+                        borderWidth: targetPaymentMethod === 'cod' ? 2 : 1,
+                        borderColor: targetPaymentMethod === 'cod' ? '#059669' : '#cbd5e1',
+                        borderRadius: 12,
+                        padding: 10,
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 10,
+                      }}
+                    >
+                      <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: targetPaymentMethod === 'cod' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
+                        {targetPaymentMethod === 'cod' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
+                          COD (Tunai saat tatap muka)
+                        </AppText>
+                        <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
+                          Pembayaran tunai langsung saat bertemu fisik dengan penawar barang.
+                        </AppText>
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
             ) : (
               <View className="p-3 bg-emerald-50 dark:bg-emerald-950/30 rounded-xl border border-emerald-200 dark:border-emerald-800/60 flex-row items-center gap-2">

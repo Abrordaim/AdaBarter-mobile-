@@ -40,7 +40,9 @@
           "locationWhenInUsePermission": "AdaBarter membutuhkan akses lokasi untuk menentukan titik temu dan pelacakan transaksi barter."
         }
       ],
-      "@react-native-vector-icons/ionicons"
+      "@react-native-vector-icons/ionicons",
+      "@react-native-vector-icons/material-design-icons",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

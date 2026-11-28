@@ -62,7 +62,8 @@ export default function ProfileScreen() {
     setMyItemsLoading(true);
     try {
       const items = await itemService.getMyItems();
-      setMyItems(items);
+      const activeInventory = items.filter((it) => it.status !== 'traded');
+      setMyItems(activeInventory);
     } catch (e: any) {
       console.log('Failed to fetch my items:', e);
     } finally {
@@ -265,15 +266,15 @@ export default function ProfileScreen() {
                 {user?.role === 'super_admin' && <Badge variant="error" text="Super Admin" />}
                 {user?.role === 'admin' && <Badge variant="info" text="Admin" />}
               </View>
-              <AppText variant="caption" className="text-slate-500 dark:text-slate-400 mb-0.5">
+              <AppText className="text-xs font-normal text-slate-100  mb-1">
                 {user?.email}
               </AppText>
 
-              <View className="flex-row items-center gap-3 flex-wrap mt-0.5">
+              <View className="flex-row items-center  flex-wrap mt-0.5">
                 {user?.regency_name || user?.city ? (
                   <View className="flex-row items-center gap-1">
                     <Icon name="location-outline" size={12} color="#059669" />
-                    <AppText variant="caption" className="text-slate-600 dark:text-slate-300 font-medium">
+                    <AppText  className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                       {user.district_name ? `${user.district_name}, ` : ''}{user.regency_name || user.city}
                     </AppText>
                   </View>
@@ -281,7 +282,7 @@ export default function ProfileScreen() {
                 {user?.phone ? (
                   <View className="flex-row items-center gap-1">
                     <Icon name="call-outline" size={12} color="#059669" />
-                    <AppText variant="caption" className="text-slate-600 dark:text-slate-300 font-medium">
+                    <AppText  className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                       {user.phone}
                     </AppText>
                   </View>
@@ -472,7 +473,7 @@ export default function ProfileScreen() {
         </View>
 
         {/* Activity Summary Cards */}
-        <View className="flex-row gap-3 mb-4">
+        {/* <View className="flex-row gap-3 mb-4">
           <View className="flex-1 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 items-center">
             <AppText className="text-2xl font-bold text-brand-600 mb-1">
               {profile?.sent_offers_count ?? user?.sent_offers_count ?? 0}
@@ -489,7 +490,7 @@ export default function ProfileScreen() {
               Penawaran Masuk
             </AppText>
           </View>
-        </View>
+        </View> */}
 
         {/* Account Monetization & Action Buttons */}
         <View className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-4">

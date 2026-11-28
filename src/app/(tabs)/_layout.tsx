@@ -51,14 +51,14 @@ export default function TabLayout() {
         name="chat"
         options={{
           title: 'Chat',
-          tabBarIcon: ({ color, size }) => <Icon name="chatbox" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Icon name="chatbubble-outline" size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Akunku',
-          tabBarIcon: ({ color, size }) => <Icon name="person" size={size} color={color} />,
+          tabBarIcon: ({ color, size }) => <Icon icon='material' name="account" size={size} color={color} />,
         }}
       />
     </Tabs>

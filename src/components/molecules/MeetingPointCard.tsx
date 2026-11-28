@@ -194,7 +194,7 @@ export const MeetingPointCard: React.FC<MeetingPointCardProps> = ({
             </TouchableOpacity>
 
             {/* Ubah Lokasi button - Hanya saat status matched (belum selesai) */}
-            {isMatched && (
+            {/* {isMatched && (
               <TouchableOpacity
                 onPress={() =>
                   router.push({
@@ -209,7 +209,7 @@ export const MeetingPointCard: React.FC<MeetingPointCardProps> = ({
                   Ubah Lokasi
                 </AppText>
               </TouchableOpacity>
-            )}
+            )} */}
           </View>
         </View>
       </View>

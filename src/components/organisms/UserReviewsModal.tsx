@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { AppText, Avatar, Badge, Icon } from '@/components/atoms';
 import { ratingService, Rating, UserRatingsResponse } from '@/services/ratingService';
+import Ionicons from '@react-native-vector-icons/ionicons';
 
 interface UserReviewsModalProps {
   visible: boolean;
@@ -68,21 +69,60 @@ export function UserReviewsModal({
           </View>
 
           {/* Top header */}
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
-            <View style={{ flex: 1, paddingRight: 8 }}>
-              <AppText variant="h3" style={{ fontWeight: '700', color: '#0f172a' }}>
-                Ulasan & Reputasi Barter
-              </AppText>
-              <AppText variant="caption" style={{ color: '#64748b' }}>
-                {user?.name || userName || 'Pengguna'}
-              </AppText>
+          <View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
+              <View style={{ flex: 1, paddingRight: 8 }}>
+                <AppText variant="h3" style={{ fontWeight: '700', color: '#0f172a' }}>
+                  Ulasan & Reputasi Barter
+                </AppText>
+                <AppText variant="caption" style={{ color: '#64748b' }}>
+                  {user?.name || userName || 'Pengguna'}
+                </AppText>
+              </View>
+              <TouchableOpacity
+                onPress={onClose}
+                style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <AppText style={{ fontSize: 16, fontWeight: '700', color: '#64748b' }}>✕</AppText>
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              onPress={onClose}
-              style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: '#f1f5f9', alignItems: 'center', justifyContent: 'center' }}
-            >
-              <AppText style={{ fontSize: 16, fontWeight: '700', color: '#64748b' }}>✕</AppText>
-            </TouchableOpacity>
+            <View style={{
+              backgroundColor: '#f8fafc',
+              borderRadius: 20,
+              borderWidth: 1,
+              borderColor: '#e2e8f0',
+              padding: 16,
+              marginBottom: 16,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+              {/* Big score */}
+              <View style={{ alignItems: 'center', paddingRight: 14, }}>
+                <AppText style={{ fontSize: 20, fontWeight: '900', color: '#0f172a' }}>
+                  {count > 0 && avgRating > 0 ? `${avgRating.toFixed(1)} ` : '-'}
+                </AppText>
+                <View style={{ flexDirection: 'row', gap: 2, marginVertical: 3 }}>
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Icon
+                      key={s}
+                      name={s <= Math.round(avgRating) ? 'star' : 'star-outline'}
+                      size={18}
+                      color="#eab308"
+                    />
+                  ))}
+                </View>
+
+
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                  <Ionicons name="person" size={12} color="#64748b" />
+                  <AppText style={{ fontSize: 11, fontWeight: '500', color: '#64748b', marginBottom: 2 }}>
+                    {count > 0 ? `${count}` : 'Belum Ada Penilaian'}
+                  </AppText>
+                </View>
+
+              </View>
+            </View>
           </View>
 
           {loading ? (
@@ -91,6 +131,7 @@ export function UserReviewsModal({
               <AppText variant="caption" style={{ color: '#64748b', marginTop: 10 }}>
                 Memuat riwayat ulasan...
               </AppText>
+
             </View>
           ) : (
             <FlatList
@@ -98,41 +139,41 @@ export function UserReviewsModal({
               keyExtractor={(item) => item.id.toString()}
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 14, paddingBottom: 30 }}
-              ListHeaderComponent={
-                <View style={{ backgroundColor: '#f8fafc', borderRadius: 20, borderWidth: 1, borderColor: '#e2e8f0', padding: 16, marginBottom: 16, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-                  {/* Big score */}
-                  <View style={{ alignItems: 'center', paddingRight: 14, borderRightWidth: 1, borderRightColor: '#e2e8f0' }}>
-                    <AppText style={{ fontSize: 20, fontWeight: '900', color: '#0f172a' }}>
-                      {count > 0 && avgRating > 0 ? avgRating.toFixed(1) : '-'}
-                    </AppText>
-                    <View style={{ flexDirection: 'row', gap: 2, marginVertical: 3 }}>
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <Icon
-                          key={s}
-                          name={s <= Math.round(avgRating) ? 'star' : 'star-outline'}
-                          size={14}
-                          color="#eab308"
-                        />
-                      ))}
-                    </View>
-                    <AppText style={{ fontSize: 11, color: '#64748b', fontWeight: '500' }}>
-                      dari 5.0
-                    </AppText>
-                  </View>
+              // ListHeaderComponent={
+              //   <View style={{ backgroundColor: '#f8fafc', borderRadius: 20, borderWidth: 1, borderColor: '#e2e8f0', padding: 16, marginBottom: 16, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+              //     {/* Big score */}
+              //     <View style={{ alignItems: 'center', paddingRight: 14, borderRightWidth: 1, borderRightColor: '#e2e8f0' }}>
+              //       <AppText style={{ fontSize: 20, fontWeight: '900', color: '#0f172a' }}>
+              //         {count > 0 && avgRating > 0 ? avgRating.toFixed(1) : '-'}
+              //       </AppText>
+              //       <View style={{ flexDirection: 'row', gap: 2, marginVertical: 3 }}>
+              //         {[1, 2, 3, 4, 5].map((s) => (
+              //           <Icon
+              //             key={s}
+              //             name={s <= Math.round(avgRating) ? 'star' : 'star-outline'}
+              //             size={14}
+              //             color="#eab308"
+              //           />
+              //         ))}
+              //       </View>
+              //       <AppText style={{ fontSize: 11, color: '#64748b', fontWeight: '500' }}>
+              //         dari 5.0
+              //       </AppText>
+              //     </View>
 
-                  {/* Summary text */}
-                  <View style={{ flex: 1 }}>
-                    <AppText style={{ fontSize: 13, fontWeight: '700', color: '#0f172a', marginBottom: 2 }}>
-                      {count > 0 ? `${count} Penilaian Barter` : 'Belum Ada Penilaian'}
-                    </AppText>
-                    <AppText style={{ fontSize: 11, color: '#64748b', lineHeight: 16 }}>
-                      {count > 0
-                        ? 'Penilaian asli dari mitra barter yang telah menuntaskan transaksi COD.'
-                        : 'Pengguna ini belum menerima ulasan dari transaksi barter terdahulu.'}
-                    </AppText>
-                  </View>
-                </View>
-              }
+              //     {/* Summary text */}
+              //     <View style={{ flex: 1 }}>
+              //       <AppText style={{ fontSize: 13, fontWeight: '700', color: '#0f172a', marginBottom: 2 }}>
+              //         {count > 0 ? `${count} Penilaian Barter` : 'Belum Ada Penilaian'}
+              //       </AppText>
+              //       <AppText style={{ fontSize: 11, color: '#64748b', lineHeight: 16 }}>
+              //         {count > 0
+              //           ? 'Penilaian asli dari mitra barter yang telah menuntaskan transaksi COD.'
+              //           : 'Pengguna ini belum menerima ulasan dari transaksi barter terdahulu.'}
+              //       </AppText>
+              //     </View>
+              //   </View>
+              // }
               ListEmptyComponent={
                 <View style={{ alignItems: 'center', paddingVertical: 30 }}>
                   <Icon name="star-outline" size={40} color="#cbd5e1" />
@@ -159,11 +200,11 @@ export function UserReviewsModal({
                           <AppText style={{ fontSize: 13, fontWeight: '700', color: '#0f172a' }}>
                             {item.rater?.name || 'Pengguna'}
                           </AppText>
-                          {item.rater?.is_vip && <Badge variant="warning" text="VIP" />}
+                          {/* {item.rater?.is_vip && <Badge variant="warning" text="VIP" />} */}
                         </View>
-                        <AppText style={{ fontSize: 10, color: '#94a3b8' }}>
+                        {/* <AppText style={{ fontSize: 10, color: '#94a3b8' }}>
                           📍 {item.rater?.city || 'Indonesia'}
-                        </AppText>
+                        </AppText> */}
                       </View>
                     </View>
 

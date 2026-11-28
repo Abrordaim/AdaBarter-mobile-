@@ -29,7 +29,7 @@ export interface BarterOffer {
   id: number;
   cash_supplement?: number | null;
   cash_supplement_by?: 'offerer' | 'target_owner' | null;
-  payment_method?: 'cod' | 'gateway';
+  payment_method?: 'cod' | 'gateway' | null;
   price_difference?: number;
   payer_id?: number | null;
   receiver_id?: number | null;
@@ -110,9 +110,10 @@ export const offerService = {
     return res.data;
   },
 
-  async acceptOffer(id: number): Promise<BarterOffer> {
+  async acceptOffer(id: number, paymentMethod?: 'gateway' | 'cod'): Promise<BarterOffer> {
     const res = await apiClient<BarterOffer>(`/offers/${id}/accept`, {
       method: 'POST',
+      body: paymentMethod ? JSON.stringify({ payment_method: paymentMethod }) : undefined,
     });
     return res.data;
   },

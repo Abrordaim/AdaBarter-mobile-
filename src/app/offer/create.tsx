@@ -117,6 +117,7 @@ export default function CreateOfferScreen() {
     }
 
     const hasCashSupplement = autoCalcAvailable && autoCalcDiff > 0;
+    const offererIsPayer = hasCashSupplement && cashPayer === 'offerer';
 
     setSubmitting(true);
     try {
@@ -125,7 +126,7 @@ export default function CreateOfferScreen() {
         target_item_id: targetItem.id,
         cash_supplement: hasCashSupplement ? autoCalcDiff : undefined,
         cash_supplement_by: hasCashSupplement ? cashPayer : undefined,
-        payment_method: hasCashSupplement ? paymentMethod : 'cod',
+        payment_method: offererIsPayer ? paymentMethod : undefined,
       } as any);
 
       Alert.alert(
@@ -424,72 +425,83 @@ export default function CreateOfferScreen() {
                       </View>
                     </View>
 
-                    {/* Payment Method Selector for Price Difference */}
-                    <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#fde68a' }}>
-                      <AppText style={{ fontSize: 12, fontWeight: '700', color: '#78350f', marginBottom: 8 }}>
-                        Metode Pembayaran Selisih:
-                      </AppText>
+                    {/* Payment Method Selector for Price Difference (Hanya jika penawar adalah pihak pembayar) */}
+                    {cashPayer === 'offerer' ? (
+                      <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#fde68a' }}>
+                        <AppText style={{ fontSize: 12, fontWeight: '700', color: '#78350f', marginBottom: 8 }}>
+                          Metode Pembayaran Selisih:
+                        </AppText>
 
-                      <TouchableOpacity
-                        onPress={() => setPaymentMethod('gateway')}
-                        activeOpacity={0.8}
-                        style={{
-                          backgroundColor: paymentMethod === 'gateway' ? '#ffffff' : '#fffbeb',
-                          borderWidth: paymentMethod === 'gateway' ? 2 : 1,
-                          borderColor: paymentMethod === 'gateway' ? '#059669' : '#fcd34d',
-                          borderRadius: 12,
-                          padding: 10,
-                          marginBottom: 8,
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          gap: 10,
-                        }}
-                      >
-                        <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: paymentMethod === 'gateway' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
-                          {paymentMethod === 'gateway' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                            <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
-                              Rekening Bersama (Escrow)
-                            </AppText>
-                            <View style={{ backgroundColor: '#dcfce7', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6 }}>
-                              <AppText style={{ fontSize: 9, fontWeight: '800', color: '#166534' }}>Rekomendasi</AppText>
-                            </View>
+                        <TouchableOpacity
+                          onPress={() => setPaymentMethod('gateway')}
+                          activeOpacity={0.8}
+                          style={{
+                            backgroundColor: paymentMethod === 'gateway' ? '#ffffff' : '#fffbeb',
+                            borderWidth: paymentMethod === 'gateway' ? 2 : 1,
+                            borderColor: paymentMethod === 'gateway' ? '#059669' : '#fcd34d',
+                            borderRadius: 12,
+                            padding: 10,
+                            marginBottom: 8,
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 10,
+                          }}
+                        >
+                          <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: paymentMethod === 'gateway' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
+                            {paymentMethod === 'gateway' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
                           </View>
-                          <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
-                            Dana ditahan aman oleh platform dan baru diteruskan setelah serah terima berhasil.
-                          </AppText>
-                        </View>
-                      </TouchableOpacity>
+                          <View style={{ flex: 1 }}>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                              <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
+                                Pembayaran Digital
+                              </AppText>
+                              <View style={{ backgroundColor: '#dcfce7', paddingHorizontal: 6, paddingVertical: 1, borderRadius: 6 }}>
+                                <AppText style={{ fontSize: 9, fontWeight: '800', color: '#166534' }}>Rekomendasi</AppText>
+                              </View>
+                            </View>
+                            <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
+                              Dana ditahan aman oleh platform dan baru diteruskan setelah serah terima berhasil.
+                            </AppText>
+                          </View>
+                        </TouchableOpacity>
 
-                      <TouchableOpacity
-                        onPress={() => setPaymentMethod('cod')}
-                        activeOpacity={0.8}
-                        style={{
-                          backgroundColor: paymentMethod === 'cod' ? '#ffffff' : '#fffbeb',
-                          borderWidth: paymentMethod === 'cod' ? 2 : 1,
-                          borderColor: paymentMethod === 'cod' ? '#059669' : '#fcd34d',
-                          borderRadius: 12,
-                          padding: 10,
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          gap: 10,
-                        }}
-                      >
-                        <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: paymentMethod === 'cod' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
-                          {paymentMethod === 'cod' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
-                            COD (Tunai saat tatap muka)
+                        <TouchableOpacity
+                          onPress={() => setPaymentMethod('cod')}
+                          activeOpacity={0.8}
+                          style={{
+                            backgroundColor: paymentMethod === 'cod' ? '#ffffff' : '#fffbeb',
+                            borderWidth: paymentMethod === 'cod' ? 2 : 1,
+                            borderColor: paymentMethod === 'cod' ? '#059669' : '#fcd34d',
+                            borderRadius: 12,
+                            padding: 10,
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            gap: 10,
+                          }}
+                        >
+                          <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: paymentMethod === 'cod' ? '#059669' : '#94a3b8', alignItems: 'center', justifyContent: 'center' }}>
+                            {paymentMethod === 'cod' && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: '#059669' }} />}
+                          </View>
+                          <View style={{ flex: 1 }}>
+                            <AppText style={{ fontSize: 12, fontWeight: '700', color: '#0f172a' }}>
+                              COD (Tunai saat tatap muka)
+                            </AppText>
+                            <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
+                              Pembayaran tunai langsung saat bertemu fisik dengan pemilik barang.
+                            </AppText>
+                          </View>
+                        </TouchableOpacity>
+                      </View>
+                    ) : (
+                      <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#fde68a' }}>
+                        <View style={{ backgroundColor: '#eff6ff', borderRadius: 10, padding: 10, flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: '#bfdbfe' }}>
+                          <Icon name="information-circle" size={18} color="#2563eb" />
+                          <AppText style={{ fontSize: 11, color: '#1e40af', flex: 1, lineHeight: 16 }}>
+                            Metode pembayaran selisih (COD atau Rekening Bersama) akan ditentukan oleh pemilik barang target saat menyetujui tawaran ini.
                           </AppText>
-                          <AppText style={{ fontSize: 10, color: '#64748b', marginTop: 2 }}>
-                            Pembayaran tunai langsung saat bertemu fisik dengan pemilik barang.
-                          </AppText>
                         </View>
-                      </TouchableOpacity>
-                    </View>
+                      </View>
+                    )}
                     </>
                   )}
                 </>
@@ -505,7 +517,7 @@ export default function CreateOfferScreen() {
           </View>
         )}
 
-        {/* ── Step 4: Transaction Summary ──────────────────────── */}
+        {/* ── Step 4: Transaction Summary ──────────────────────── */} 
         {selectedItems.length > 0 && (
           <View style={{ backgroundColor: '#f8fafc', borderRadius: 20, borderWidth: 1, borderColor: '#e2e8f0', padding: 16, marginBottom: 24 }}>
             <AppText style={{ textAlign: 'center', fontSize: 11, fontWeight: '700', color: '#64748b', marginBottom: 14, textTransform: 'uppercase', letterSpacing: 0.5 }}>

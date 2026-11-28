@@ -152,9 +152,6 @@ export default function HomeScreen() {
                   AdaBarter
                 </AppText>
               </View>
-              <AppText className="text-emerald-100 text-xs mt-0.5">
-                Tukar Barang Layak Pakai Tanpa Uang
-              </AppText>
             </View>
 
             {/* Hyperlocal Location Pill */}
@@ -198,16 +195,11 @@ export default function HomeScreen() {
       <View className="px-4 flex-row items-center justify-between mb-3">
         <View className="flex-row items-center gap-2">
           <AppText variant="h3" className="font-bold text-slate-900 dark:text-white">
-            Katalog Barter Terbaru
+            Rekomendasi
           </AppText>
-          <View className="bg-brand-100 dark:bg-brand-950 px-2 py-0.5 rounded-full">
-            <AppText className="text-xs text-brand-700 dark:text-brand-300 font-bold">
-              {items.length} Barang
-            </AppText>
-          </View>
         </View>
 
-        {(selectedProvinceName || selectedRegencyName) && (
+        {/* {(selectedProvinceName || selectedRegencyName) && (
           <TouchableOpacity
             onPress={() => {
               setSelectedProvinceId(null);
@@ -220,7 +212,7 @@ export default function HomeScreen() {
               Lihat Nasional ({selectedRegencyName || selectedProvinceName} ✕)
             </AppText>
           </TouchableOpacity>
-        )}
+        )} */}
       </View>
 
       {/* Loading Indicator */}

@@ -238,11 +238,10 @@ export default function AddItemScreen() {
     <MainTemplate title="Upload Barang Barter">
       <View className="px-4 py-4">
         {/* Quota Notice Banner */}
-        <View className={`p-4 rounded-xl border mb-5 ${
-          !canPost && !isVip
-            ? 'bg-amber-50 dark:bg-amber-950 border-amber-300 dark:border-amber-800'
-            : 'bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800'
-        }`}>
+        <View className={`p-4 rounded-xl border mb-5 ${!canPost && !isVip
+          ? 'bg-amber-50 dark:bg-amber-950 border-amber-300 dark:border-amber-800'
+          : 'bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800'
+          }`}>
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-2">
               {/* <AppText className="text-lg">{canPost || isVip ? '✨' : '⚠️'}</AppText> */}
@@ -273,7 +272,7 @@ export default function AddItemScreen() {
           <AppText variant="label" className="mb-2 text-slate-800 dark:text-white font-bold">
             Foto Barang (Maksimal 5 foto) <AppText className="text-red-500">*</AppText>
           </AppText>
-          
+
           <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-row gap-3">
             {/* Add Photo Button */}
             {images.length < 5 && (
@@ -323,31 +322,30 @@ export default function AddItemScreen() {
           <AppText variant="label" className="mb-2 text-slate-700 dark:text-slate-300">
             Kategori Barang *
           </AppText>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="flex-row gap-2">
+          <View className="flex-row flex-wrap gap-2">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               return (
                 <TouchableOpacity
                   key={cat.id}
                   onPress={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl flex-row items-center mx-1 border ${
-                    isSelected
-                      ? 'bg-brand-600 border-brand-600'
-                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
-                  }`}
+                  className={`px-4 py-2 rounded-lg flex-row items-center mx-1 border ${isSelected
+                    ? 'bg-brand-600 border-brand-600'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                    }`}
                 >
                   {cat.icon && <AppText className="text-sm">{cat.icon}</AppText>}
                   <AppText
-                    className={`text-sm font-medium ${
-                      isSelected ? 'text-white font-bold' : 'text-slate-700 dark:text-slate-300'
-                    }`}
+                    className={`text-sm font-medium ${isSelected ? 'text-white font-bold' : 'text-slate-700 dark:text-slate-300'
+                      }`}
                   >
                     {cat.name}
                   </AppText>
                 </TouchableOpacity>
               );
             })}
-          </ScrollView>
+          </View>
+
         </View>
 
         {/* Condition Selector */}
@@ -362,11 +360,10 @@ export default function AddItemScreen() {
                 <TouchableOpacity
                   key={cond.id}
                   onPress={() => setCondition(cond.id)}
-                  className={`p-3 rounded-xl border flex-row items-center justify-between ${
-                    isSelected
-                      ? 'bg-brand-50 dark:bg-brand-950 border-brand-600'
-                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
-                  }`}
+                  className={`p-3 rounded-xl border flex-row items-center justify-between ${isSelected
+                    ? 'bg-brand-50 dark:bg-brand-950 border-brand-600'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                    }`}
                 >
                   <View>
                     <AppText className={`font-semibold ${isSelected ? 'text-brand-700 dark:text-brand-300' : 'text-slate-800 dark:text-slate-200'}`}>
@@ -377,9 +374,8 @@ export default function AddItemScreen() {
                     </AppText>
                   </View>
                   <View
-                    className={`w-5 h-5 rounded-full border-2 items-center justify-center ${
-                      isSelected ? 'border-brand-600 bg-brand-600' : 'border-slate-400'
-                    }`}
+                    className={`w-5 h-5 rounded-full border-2 items-center justify-center ${isSelected ? 'border-brand-600 bg-brand-600' : 'border-slate-400'
+                      }`}
                   >
                     {isSelected && <View className="w-2 h-2 rounded-full bg-white" />}
                   </View>

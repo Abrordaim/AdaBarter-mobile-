@@ -97,14 +97,14 @@ function AvailableVoucherCard({
           <TouchableOpacity
             onPress={() => onClaim(voucher.id)}
             disabled={!canClaim || claiming}
-            className={`m-auto py-3 rounded-xl items-center h-10 min-w-20 ${canClaim ? 'bg-emerald-600 active:bg-emerald-700' : 'bg-slate-100 dark:bg-slate-700'
+            className={`m-auto p-3 rounded-xl items-center h-10 ${canClaim ? 'bg-emerald-600 active:bg-emerald-700' : 'bg-slate-100 dark:bg-slate-700'
               }`}
           >
             {claiming ? (
               <ActivityIndicator size="small" color="#ffffff" />
             ) : (
               <AppText
-                className={`font-bold text-sm ${canClaim ? 'text-white' : 'text-slate-400 dark:text-slate-500'
+                className={`font-bold text-xs ${canClaim ? 'text-white' : 'text-slate-400 dark:text-slate-500'
                   }`}
               >
                 {isClaimed ? 'Diklaim' : isExpired ? 'Kedaluwarsa' : 'Klaim'}
@@ -235,7 +235,7 @@ function MyVoucherCard({ item }: { item: VoucherClaimItem }) {
 
           {/* Claim button */}
           <View
-              className={` mx-auto mt-2 px-2.5 py-1 h-6 ${isUsed
+              className={` rounded-sm mx-auto mt-2 px-2.5 py-1 h-6 ${isUsed
                 ? 'bg-slate-100 dark:bg-slate-700'
                 : 'bg-emerald-100 dark:bg-emerald-900/60'
                 }`}
