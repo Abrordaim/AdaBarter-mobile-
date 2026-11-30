@@ -441,9 +441,7 @@ export default function AccountHealthScreen() {
             <AppText className="font-bold text-slate-900 dark:text-slate-100 mb-2">
               Tingkat Sanksi & Aturan Poin Penalti
             </AppText>
-            <AppText  className="text-xs text-slate-500 mb-3 leading-4">
-              AdaBarter menerapkan sistem penalti bertingkat agar ekosistem barter tetap aman, adil, dan transparan.
-            </AppText>
+            
 
             <View className="space-y-2 text-xs">
               <View className="p-2.5 bg-slate-50 dark:bg-slate-900/50 rounded-xl">

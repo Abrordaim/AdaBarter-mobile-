@@ -339,7 +339,7 @@ export default function MeetingPointScreen() {
       }
 
       Alert.alert(
-        'Usulan Titik Temu Terkirim! 📍',
+        'Usulan Titik Temu Terkirim! ',
         'Titik lokasi pada peta telah diajukan ke pihak lawan untuk disepakati.',
         [{ text: 'Selesai', onPress: () => router.back() }]
       );

@@ -396,14 +396,14 @@ export default function ProfileScreen() {
                 Kuota Postingan
               </AppText>
             </View>
-            <View className="flex-row gap-1.5">
+            {/* <View className="flex-row gap-1.5">
               <TouchableOpacity
                 onPress={() => router.push('/vouchers')}
                 className="bg-emerald-600 px-2.5 py-1 rounded-full flex-row items-center gap-1 shadow-sm"
               >
                 <AppText className="text-[10px] text-white font-bold">Klaim Voucher</AppText>
               </TouchableOpacity>
-            </View>
+            </View> */}
           </View>
 
           <AppText variant="caption" className="text-emerald-800 dark:text-emerald-200 mb-3">

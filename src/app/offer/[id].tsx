@@ -1233,7 +1233,7 @@ export default function OfferDetailScreen() {
                       </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity
+                    <TouchableOpacity 
                       onPress={() => setTargetPaymentMethod('cod')}
                       activeOpacity={0.8}
                       style={{
